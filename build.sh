@@ -9,8 +9,7 @@
 # built first and always. Each port is compiled for the card nvidia-smi reports (sm_75 a T4, sm_89 an L4, sm_80 an
 # A100), in parallel, each to a temporary file moved into place only when whole, so cf-<port> is either absent or a
 # finished binary. A port already built for this card from these sources is left alone. While a build runs,
-# /tmp/localfold-cuda-build holds this script's pid (LocalFold's Colab worker waits on it); the log is
-# /tmp/localfold-cuda-build.log.
+# build.pid beside this script holds its pid; the log is build.log there.
 #
 # For a binary that runs on other cards (no GPU needed to build):
 #   --archs="75 80 86 89 90"                   compile for each of these, plus PTX of the last for newer cards
@@ -66,7 +65,9 @@ done
 # gives other machine code on another machine
 nvccsplit=1
 command -v g++ >/dev/null || { echo "g++ not found: install a C++17 compiler (g++ 9 or newer)" >&2; exit 1; }
-marker=/tmp/localfold-cuda-build log=/tmp/localfold-cuda-build.log
+# (beside the script, not in /tmp: under fixed names there, a log left by one user of a shared machine could not be
+# written by the next, and two checkouts building at once shared one log)
+marker="$here/build.pid" log="$here/build.log"
 echo $$ > "$marker"; trap 'rm -f "$marker"' EXIT
 : > "$log"
 pids=()

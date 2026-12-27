@@ -75,7 +75,7 @@ bash build.sh bioemu2 rfd4p msap    # the others, by name, when you want them
 
 - A build takes a few minutes (about 3 on a many-core machine, longer on a two-core Colab VM). `build.sh` says what it
   is compiling and, at the end, which binaries are ready; if a build fails it prints the end of its log
-  (`/tmp/localfold-cuda-build.log`).
+  (`build.log`, beside `build.sh`).
 - It rebuilds only what changed, so run it again after `git pull`.
 - To build for other GPUs, or on a machine without one: `bash build.sh --archs="75 80 89"` (compute capabilities).
 - The featurisers alone (no GPU, no CUDA toolkit): `bash build.sh featurise`.

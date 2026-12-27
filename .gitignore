@@ -29,6 +29,9 @@ __pycache__/
 
 # the ports, each one binary at the top (build.sh: cf-af3, cf-af2, ...)
 /cf-*
+# ...and build.sh's log and pid file
+/build.log
+/build.pid
 omm/nbtest
 omm/omm-md
 omm/openmm/lib/
